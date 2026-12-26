@@ -1,0 +1,28 @@
+<script setup lang="ts">
+definePageMeta({ middleware: "company", layout: "app" });
+const { data } = await useAsyncData("invoices", () => useRequestFetch()("/api/invoices"));
+</script>
+
+<template>
+  <div>
+    <div class="flex items-center justify-between gap-3">
+      <h1 class="font-serif text-4xl">發票</h1>
+      <NuxtLink to="/app/invoices/new" class="btn btn-primary">開新發票</NuxtLink>
+    </div>
+    <div class="card table-wrap mt-6">
+      <table class="data">
+        <thead><tr><th>編號</th><th>客戶</th><th>到期日</th><th>總額</th><th>未收</th><th>狀態</th></tr></thead>
+        <tbody>
+          <tr v-for="item in data?.invoices ?? []" :key="item.id">
+            <td><NuxtLink :to="`/app/invoices/${item.id}`" class="text-primary">{{ item.number }}</NuxtLink></td>
+            <td>{{ item.contact?.name }}</td>
+            <td>{{ item.due_date }} <span v-if="item.overdue" class="text-danger">逾期</span></td>
+            <td>{{ formatHkd(item.total) }}</td>
+            <td>{{ formatHkd(item.outstanding) }}</td>
+            <td>{{ item.status }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</template>

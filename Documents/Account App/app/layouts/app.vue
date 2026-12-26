@@ -1,0 +1,67 @@
+<script setup lang="ts">
+const { company, memberships, logout, reload } = await useAuth();
+const route = useRoute();
+const menuOpen = ref(false);
+
+const items = [
+  { to: "/app", label: "總覽" },
+  { to: "/app/transactions", label: "收支" },
+  { to: "/app/invoices", label: "發票" },
+  { to: "/app/bills", label: "應付賬單" },
+  { to: "/app/contacts", label: "客戶供應商" },
+  { to: "/app/reconcile", label: "月結對賬" },
+  { to: "/app/reports", label: "財務報表" },
+  { to: "/app/reminders", label: "稅務提醒" },
+  { to: "/app/assistant", label: "問答助手" },
+  { to: "/app/settings", label: "公司設定" },
+];
+
+async function switchCompany(event: Event) {
+  const companyId = (event.target as HTMLSelectElement).value;
+  await $fetch("/api/companies/select", { method: "POST", body: { companyId } });
+  await reload();
+  await navigateTo("/app");
+}
+
+async function signOut() {
+  await logout();
+  await navigateTo("/login");
+}
+</script>
+
+<template>
+  <div class="min-h-screen lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)]">
+    <aside class="border-b border-border bg-white lg:min-h-screen lg:border-b-0 lg:border-r">
+      <div class="flex items-center justify-between px-4 py-4">
+        <NuxtLink to="/app" class="font-serif text-2xl">小店賬房</NuxtLink>
+        <button class="btn btn-ghost lg:hidden" type="button" @click="menuOpen = !menuOpen">選單</button>
+      </div>
+      <div :class="menuOpen ? 'block' : 'hidden lg:block'" class="px-4 pb-4">
+        <label class="mb-4 block text-sm text-muted-foreground">
+          目前公司
+          <select class="field mt-1" :value="company?.id" @change="switchCompany">
+            <option v-for="item in memberships" :key="item.company.id" :value="item.company.id">
+              {{ item.company.name }}
+            </option>
+          </select>
+        </label>
+        <nav class="grid gap-1">
+          <NuxtLink
+            v-for="item in items"
+            :key="item.to"
+            :to="item.to"
+            class="rounded-lg px-3 py-2"
+            :class="route.path === item.to || (item.to !== '/app' && route.path.startsWith(item.to)) ? 'bg-muted font-semibold' : ''"
+            @click="menuOpen = false"
+          >
+            {{ item.label }}
+          </NuxtLink>
+        </nav>
+        <button class="btn btn-ghost mt-4 w-full" type="button" @click="signOut">登出</button>
+      </div>
+    </aside>
+    <main class="px-4 py-6 lg:px-8">
+      <slot />
+    </main>
+  </div>
+</template>
