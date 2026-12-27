@@ -11,8 +11,7 @@ async function onSubmit() {
   notice.value = "";
   try {
     await login(email.value, password.value);
-    const session = await $fetch<{ company: { id: string } | null }>("/api/auth/me");
-    await navigateTo(session.company ? "/app" : "/companies/new");
+    await navigateTo("/dashboard");
   } catch (error: any) {
     notice.value = error?.data?.statusMessage || "登入失敗";
   } finally {

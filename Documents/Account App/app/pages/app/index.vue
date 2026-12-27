@@ -6,7 +6,8 @@ await refresh();
 
 <template>
   <div v-if="data">
-    <h1 class="font-serif text-4xl">{{ data.company.name }}</h1>
+    <p class="text-sm font-semibold tracking-[0.18em] text-primary">儀表板</p>
+    <h1 class="mt-2 font-serif text-4xl">{{ data.company.name }}</h1>
     <p class="mt-2 text-muted-foreground">今個月收支、銀行結餘同即將到期事項。</p>
     <div class="mt-6 grid gap-4 md:grid-cols-4">
       <div class="card p-5"><p class="text-sm text-muted-foreground">今個月收入</p><p class="mt-2 text-2xl font-semibold">{{ formatHkd(data.month.income) }}</p></div>

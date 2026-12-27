@@ -4,16 +4,23 @@
 
 ## 本機啟動
 
-1. 複製 `.env.example` 做 `.env`，填上 Supabase 同 OpenRouter 金鑰。而家免費 Supabase 專案數量已滿，會計資料表放喺現有專案，但同其他應用分開，並用公司成員權限隔離。
-2. 資料庫結構已寫喺 `supabase/migrations/20261226_accounting_schema.sql`。
-3. 安裝同啟動：
+1. 喺 Supabase 專案準備以下設定：
+   - Project URL
+   - Publishable / anon key
+   - Secret / service role key（只放伺服器，唔好放前端）
+   - Authentication → Providers → Email 已開啟
+   - 如要用電郵密碼直接登入，可關閉 Confirm email，或者由管理員建立已確認帳戶
+   - Authentication → URL Configuration：Site URL 設做 `http://localhost:3001`
+2. 複製 `.env.example` 做 `.env`，填上 Supabase 同 OpenRouter 金鑰。而家免費 Supabase 專案數量已滿，會計資料表放喺現有專案，但同其他應用分開，並用公司成員權限隔離。
+3. 資料庫結構已寫喺 `supabase/migrations/20261226_accounting_schema.sql`。
+4. 安裝同啟動：
 
 ```bash
 npm install
 npm run dev
 ```
 
-打開 `http://localhost:3000`。
+打開 `http://localhost:3001`。
 
 ## 注意
 

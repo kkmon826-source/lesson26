@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { company, memberships, logout, reload } = await useAuth();
+const { user, company, memberships, logout, reload } = await useAuth();
 const route = useRoute();
 const menuOpen = ref(false);
 
@@ -8,7 +8,7 @@ const items = [
   { to: "/app/transactions", label: "收支" },
   { to: "/app/invoices", label: "發票" },
   { to: "/app/bills", label: "應付賬單" },
-  { to: "/app/contacts", label: "客戶供應商" },
+  { to: "/app/contacts", label: "客戶同供應商" },
   { to: "/app/reconcile", label: "月結對賬" },
   { to: "/app/reports", label: "財務報表" },
   { to: "/app/reminders", label: "稅務提醒" },
@@ -57,7 +57,8 @@ async function signOut() {
             {{ item.label }}
           </NuxtLink>
         </nav>
-        <button class="btn btn-ghost mt-4 w-full" type="button" @click="signOut">登出</button>
+        <p class="mt-4 text-sm text-muted-foreground">已登入：{{ user?.email }}</p>
+        <button class="btn btn-ghost mt-2 w-full" type="button" @click="signOut">登出</button>
       </div>
     </aside>
     <main class="px-4 py-6 lg:px-8">
