@@ -8,7 +8,7 @@ async function signOut() {
 </script>
 
 <template>
-  <div class="min-h-screen">
+  <div class="flex min-h-screen flex-col">
     <header class="border-b border-border bg-white">
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
         <NuxtLink to="/" class="font-serif text-2xl">小店賬房</NuxtLink>
@@ -26,6 +26,18 @@ async function signOut() {
         </div>
       </div>
     </header>
-    <slot />
+    <div class="flex-1">
+      <slot />
+    </div>
+    <footer class="border-t border-border bg-white">
+      <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+        <p>© 2026 小店賬房</p>
+        <nav class="flex flex-wrap gap-4">
+          <NuxtLink to="/terms" class="hover:text-foreground">服務條款</NuxtLink>
+          <NuxtLink to="/privacy" class="hover:text-foreground">隱私政策</NuxtLink>
+          <NuxtLink to="/contact" class="hover:text-foreground">聯絡我們</NuxtLink>
+        </nav>
+      </div>
+    </footer>
   </div>
 </template>
