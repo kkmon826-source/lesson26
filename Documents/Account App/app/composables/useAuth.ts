@@ -55,6 +55,15 @@ export async function useAuth() {
     apply(null);
   }
 
+  async function requestPasswordReset(email: string) {
+    await $fetch("/api/auth/forgot-password", { method: "POST", body: { email } });
+  }
+
+  async function resetPassword(password: string) {
+    await $fetch("/api/auth/reset-password", { method: "POST", body: { password } });
+    await reload();
+  }
+
   return {
     user,
     company,
@@ -66,5 +75,7 @@ export async function useAuth() {
     login,
     register,
     logout,
+    requestPasswordReset,
+    resetPassword,
   };
 }

@@ -11,6 +11,8 @@
    - Authentication → Providers → Email 已開啟
    - 如要用電郵密碼直接登入，可關閉 Confirm email，或者由管理員建立已確認帳戶
    - Authentication → URL Configuration：Site URL 設做 `http://localhost:3001`
+   - Redirect URLs 加上 `http://localhost:3001/api/auth/callback` 同 `http://localhost:3001/reset-password`
+   - 忘記密碼會寄重設電郵；如收唔到，檢查 Authentication 電郵設定
 2. 複製 `.env.example` 做 `.env`，填上 Supabase 同 OpenRouter 金鑰。而家免費 Supabase 專案數量已滿，會計資料表放喺現有專案，但同其他應用分開，並用公司成員權限隔離。
 3. 資料庫結構已寫喺 `supabase/migrations/20261226_accounting_schema.sql`。
 4. 安裝同啟動：
