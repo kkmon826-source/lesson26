@@ -1,3 +1,16 @@
+<script setup lang="ts">
+type Testimonial = {
+  id: string;
+  author_name: string;
+  author_org: string;
+  content: string;
+  rating: number;
+};
+
+const { data } = await useFetch<{ testimonials: Testimonial[] }>("/api/testimonials");
+const testimonials = computed(() => data.value?.testimonials ?? []);
+</script>
+
 <template>
   <main class="mx-auto max-w-6xl px-4 py-16">
     <p class="text-sm font-semibold tracking-[0.18em] text-primary">香港小店</p>
@@ -14,5 +27,19 @@
       <NuxtLink to="/register" class="btn btn-primary">開始使用</NuxtLink>
       <NuxtLink to="/login" class="btn btn-ghost">已有帳號</NuxtLink>
     </div>
+
+    <section v-if="testimonials.length" class="mt-16">
+      <p class="text-sm font-semibold tracking-[0.18em] text-primary">用戶好評</p>
+      <h2 class="mt-3 font-serif text-3xl">小店老闆點樣用小店賬房</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <article v-for="item in testimonials" :key="item.id" class="card p-6 shadow-sm">
+          <p class="testimonial-stars" :aria-label="`${item.rating} 粒星好評`">
+            <span v-for="star in 5" :key="star" :class="star <= item.rating ? 'is-on' : ''">★</span>
+          </p>
+          <p class="mt-4"><span class="testimonial-quote">{{ item.content }}</span></p>
+          <p class="testimonial-author">- {{ item.author_name }}, {{ item.author_org }}</p>
+        </article>
+      </div>
+    </section>
   </main>
 </template>
