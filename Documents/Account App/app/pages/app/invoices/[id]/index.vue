@@ -36,7 +36,7 @@ async function collect() {
       <h1 class="font-serif text-4xl">{{ data.invoice.number }}</h1>
       <NuxtLink :to="`/app/invoices/${data.invoice.id}/print`" class="btn btn-ghost" target="_blank">下載／列印 PDF</NuxtLink>
     </div>
-    <p class="mt-2">{{ data.invoice.contact?.name }} · {{ data.invoice.status }}</p>
+    <p class="mt-2">{{ data.invoice.contact?.name }} · {{ data.invoice.status === "draft" ? "草稿" : data.invoice.status === "sent" ? "未收" : data.invoice.status === "partial" ? "收咗一部分" : data.invoice.status === "paid" ? "已收清" : "已作廢" }}</p>
     <div class="card table-wrap mt-6">
       <table class="data">
         <thead><tr><th>項目</th><th>數量</th><th>單價</th><th>金額</th></tr></thead>

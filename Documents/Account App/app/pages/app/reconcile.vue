@@ -20,6 +20,35 @@ watch(data, (value) => {
 }, { immediate: true });
 watch([year, month, bankAccountId], () => refresh());
 
+async function importCsv(event: Event) {
+  const file = (event.target as HTMLInputElement).files?.[0];
+  if (!file) return;
+  notice.value = "";
+  try {
+    const text = await file.text();
+    const rows = text.split(/\r?\n/).map((row) => row.trim()).filter(Boolean);
+    for (const row of rows) {
+      const [date, description, amount] = row.split(",").map((part) => part.trim());
+      if (!date || date === "日期" || date.toLowerCase() === "date") continue;
+      await $fetch("/api/reconcile/lines", {
+        method: "POST",
+        body: {
+          date,
+          description,
+          amount: Number(amount),
+          bankAccountId: bankAccountId.value,
+          year: year.value,
+          month: month.value,
+          statementBalance: statementBalance.value,
+        },
+      });
+    }
+    await refresh();
+  } catch (error: any) {
+    notice.value = error?.data?.statusMessage || "未能讀取月結單";
+  }
+}
+
 async function addLine() {
   notice.value = "";
   try {
@@ -55,7 +84,8 @@ async function unlock() {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">月結對賬</h1>
+    <h1 class="font-serif text-4xl">銀行對數</h1>
+    <p class="mt-3 text-muted-foreground">上載月結單 CSV，系統會幫你對返賬。格式：日期,說明,金額。收入正數，支出負數。</p>
     <div class="mt-4 flex flex-wrap gap-3">
       <input v-model.number="year" class="field max-w-28" type="number">
       <input v-model.number="month" class="field max-w-24" type="number" min="1" max="12">
@@ -64,6 +94,11 @@ async function unlock() {
       </select>
       <input v-model.number="statementBalance" class="field max-w-48" type="number" step="0.01" placeholder="月結單結餘">
     </div>
+
+    <label class="card mt-4 block p-5">
+      上載月結單 CSV
+      <input class="field mt-2" type="file" accept=".csv,text/csv" @change="importCsv">
+    </label>
 
     <form class="card mt-4 grid gap-3 p-5 md:grid-cols-4" @submit.prevent="addLine">
       <input v-model="line.date" class="field" type="date">

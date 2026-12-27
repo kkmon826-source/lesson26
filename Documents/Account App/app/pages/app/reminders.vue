@@ -14,7 +14,7 @@ async function overrideDate(id: string, value: string) {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">稅務同法定提醒</h1>
+    <h1 class="font-serif text-4xl">提醒</h1>
     <p class="mt-3 text-muted-foreground">{{ data?.disclaimer }}</p>
     <div class="card table-wrap mt-6">
       <table class="data">

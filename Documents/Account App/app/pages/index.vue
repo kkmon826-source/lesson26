@@ -1,10 +1,15 @@
 <template>
   <main class="mx-auto max-w-6xl px-4 py-16">
-    <p class="text-sm font-semibold tracking-[0.18em] text-primary">香港小型公司</p>
-    <h1 class="mt-3 max-w-3xl font-serif text-4xl leading-tight sm:text-5xl">冇固定會計文員，都可以自己記賬、對賬同出報表。</h1>
+    <p class="text-sm font-semibold tracking-[0.18em] text-primary">香港小店</p>
+    <h1 class="mt-3 max-w-3xl font-serif text-4xl leading-tight sm:text-5xl">唔識會計？沒問題。影張相，AI 幫你記帳，你只需要睇個數字。</h1>
     <p class="mt-5 max-w-2xl text-lg text-muted-foreground">
-      小店賬房幫你記錄收支、管理發票、做月結，同埋產生損益表同資產負債表。稅務提醒同問答助手只作內部參考，報稅仍要以稅局通知同執業會計師意見為準。
+      影收據就入帳，用日常說話問「今個月賺咗幾多？」，一頁睇收入、支出同利潤。未收錢同稅務截止日會自動提醒，報價單同發票一撳就出。
     </p>
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="card p-5"><p class="font-semibold">影相入帳</p><p class="mt-2 text-sm text-muted-foreground">唔使揀會計科目，AI 幫你睇單據。</p></div>
+      <div class="card p-5"><p class="font-semibold">開口問數</p><p class="mt-2 text-sm text-muted-foreground">直接問而家有幾多錢、邊個客未俾錢。</p></div>
+      <div class="card p-5"><p class="font-semibold">一頁睇晒</p><p class="mt-2 text-sm text-muted-foreground">收入、支出、利潤用顏色分開，唔使睇報表。</p></div>
+    </div>
     <div class="mt-8 flex flex-wrap gap-3">
       <NuxtLink to="/register" class="btn btn-primary">開始使用</NuxtLink>
       <NuxtLink to="/login" class="btn btn-ghost">已有帳號</NuxtLink>

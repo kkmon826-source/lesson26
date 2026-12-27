@@ -20,7 +20,7 @@ export default defineEventHandler(async (event) => {
   const admin = createAdminSupabaseClient();
   const { data: invoices } = await admin
     .from("invoices")
-    .select("id, number, due_date, total, amount_paid, status")
+    .select("id, number, due_date, total, amount_paid, status, contact:contact_id(name)")
     .eq("company_id", ctx.company.id)
     .in("status", ["sent", "partial"]);
   const { data: reminders } = await admin
@@ -32,11 +32,15 @@ export default defineEventHandler(async (event) => {
     .limit(6);
 
   const today = isoDate(now);
-  const unpaid = (invoices ?? []).map((invoice) => ({
-    ...invoice,
-    outstanding: money(invoice.total - invoice.amount_paid),
-    overdue: invoice.due_date < today,
-  }));
+  const unpaid = (invoices ?? []).map((invoice) => {
+    const contact = Array.isArray(invoice.contact) ? invoice.contact[0] : invoice.contact;
+    return {
+      ...invoice,
+      contactName: contact?.name || "客戶",
+      outstanding: money(invoice.total - invoice.amount_paid),
+      overdue: invoice.due_date < today,
+    };
+  });
 
   return {
     company: ctx.company,

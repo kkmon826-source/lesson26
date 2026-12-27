@@ -1,4 +1,4 @@
-export async function nextDocNumber(companyId: string, table: "invoices" | "bills", prefix: string) {
+export async function nextDocNumber(companyId: string, table: "invoices" | "bills" | "quotations", prefix: string) {
   const admin = createAdminSupabaseClient();
   const year = new Date().getFullYear();
   const { count } = await admin

@@ -23,7 +23,7 @@ export default defineNuxtConfig({
         { name: "viewport", content: "width=device-width, initial-scale=1.0" },
         {
           name: "description",
-          content: "俾冇固定會計文員嘅香港小型公司，自己做收支、發票、月結同財務報表。",
+          content: "唔識會計都得。影張相，AI 幫你記帳，你只需要睇個數字。",
         },
       ],
       link: [

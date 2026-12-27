@@ -4,15 +4,17 @@ const route = useRoute();
 const menuOpen = ref(false);
 
 const items = [
-  { to: "/app", label: "總覽" },
-  { to: "/app/transactions", label: "收支" },
+  { to: "/app", label: "今日" },
+  { to: "/app/snap", label: "影相入帳" },
+  { to: "/app/assistant", label: "問數" },
+  { to: "/app/quotes", label: "報價單" },
   { to: "/app/invoices", label: "發票" },
-  { to: "/app/bills", label: "應付賬單" },
+  { to: "/app/transactions", label: "收支" },
+  { to: "/app/bills", label: "要俾嘅單" },
   { to: "/app/contacts", label: "客戶同供應商" },
-  { to: "/app/reconcile", label: "月結對賬" },
-  { to: "/app/reports", label: "財務報表" },
-  { to: "/app/reminders", label: "稅務提醒" },
-  { to: "/app/assistant", label: "問答助手" },
+  { to: "/app/reconcile", label: "銀行對數" },
+  { to: "/app/reminders", label: "提醒" },
+  { to: "/app/reports", label: "詳細報表" },
   { to: "/app/settings", label: "公司設定" },
 ];
 

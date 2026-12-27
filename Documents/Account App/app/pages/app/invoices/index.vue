@@ -7,7 +7,7 @@ const { data } = await useAsyncData("invoices", () => useRequestFetch()("/api/in
   <div>
     <div class="flex items-center justify-between gap-3">
       <h1 class="font-serif text-4xl">發票</h1>
-      <NuxtLink to="/app/invoices/new" class="btn btn-primary">開新發票</NuxtLink>
+      <NuxtLink to="/app/invoices/new" class="btn btn-primary">開發票</NuxtLink>
     </div>
     <div class="card table-wrap mt-6">
       <table class="data">
@@ -19,7 +19,7 @@ const { data } = await useAsyncData("invoices", () => useRequestFetch()("/api/in
             <td>{{ item.due_date }} <span v-if="item.overdue" class="text-danger">逾期</span></td>
             <td>{{ formatHkd(item.total) }}</td>
             <td>{{ formatHkd(item.outstanding) }}</td>
-            <td>{{ item.status }}</td>
+            <td>{{ item.status === "draft" ? "草稿" : item.status === "sent" ? "未收" : item.status === "partial" ? "收咗一部分" : item.status === "paid" ? "已收清" : "已作廢" }}</td>
           </tr>
         </tbody>
       </table>

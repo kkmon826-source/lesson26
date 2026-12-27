@@ -36,6 +36,9 @@ export async function buildAssistantSnapshot(
     monthExpense: pnl.expenseTotal,
     monthProfit: pnl.profit,
     topExpenses: [...pnl.expenses].sort((a, b) => b.amount - a.amount).slice(0, 5),
+    cashOnHand: sheet.assets
+      .filter((row) => row.subtype === "bank" || row.subtype === "cash")
+      .reduce((sum, row) => sum + row.amount, 0),
     bankAndCash: sheet.assets
       .filter((row) => row.subtype === "bank" || row.subtype === "cash")
       .map((row) => ({ name: row.name, amount: row.amount })),
@@ -82,7 +85,7 @@ export async function askAccountingAssistant(question: string, snapshot: unknown
           {
             role: "system",
             content:
-              "你係香港小型公司會計助手。只用下面 JSON 入面嘅數字回答，唔好估數，唔好改賬。用繁體中文。如果問題涉及報稅策略、可唔可以扣稅、審計意見，就請用戶問執業會計師。如果用戶問其他公司資料，要拒絕。",
+              "你係香港小店助手，對方可能完全唔識會計。只用下面 JSON 入面嘅數字回答，唔好估數，唔好改賬。用簡單繁體中文，好似 WhatsApp 傾偈。用戶問「我而家有幾多錢」就答 cashOnHand。用戶問賺咗幾多就答 monthProfit。唔好用借貸、科目呢類會計術語。如果問題涉及報稅策略、可唔可以扣稅、審計意見，就請用戶問執業會計師。如果用戶問其他公司資料，要拒絕。",
           },
           {
             role: "user",
