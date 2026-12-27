@@ -31,6 +31,18 @@ body,
   border-radius: 1.1rem;
 }
 
+.pain-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: #e7f6ea;
+  color: #0f6e62;
+  font-weight: 700;
+}
+
 .testimonial-stars {
   display: flex;
   gap: 0.15rem;

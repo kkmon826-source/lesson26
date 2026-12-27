@@ -29,6 +29,44 @@ const brand = await useBrand();
       <NuxtLink to="/login" class="btn btn-ghost">已有帳號</NuxtLink>
     </div>
 
+    <section class="mt-16">
+      <p class="text-sm font-semibold tracking-[0.18em] text-primary">小店日常</p>
+      <h2 class="mt-3 max-w-3xl font-serif text-3xl sm:text-4xl">呢啲麻煩，係咪你每個禮拜都遇到？</h2>
+      <p class="mt-4 max-w-2xl text-muted-foreground">
+        唔係你唔識做生意，係單據、銀行紀錄同未收款項散晒。等到月尾先執，已經冇時間，亦都冇心情。
+      </p>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <article class="card p-6">
+          <p class="pain-mark">01</p>
+          <h3 class="mt-4 font-serif text-2xl">收工之後，仲要對住一疊單據？</h3>
+          <p class="mt-3 text-sm leading-7 text-muted-foreground">
+            收據塞喺銀包，轉帳截圖留喺手機。臨瞓先開始入數，第二朝已經唔記得邊張未記。
+          </p>
+        </article>
+        <article class="card p-6">
+          <p class="pain-mark">02</p>
+          <h3 class="mt-4 font-serif text-2xl">想知今個月賺定蝕，都要周圍搵？</h3>
+          <p class="mt-3 text-sm leading-7 text-muted-foreground">
+            數字散喺簿仔、銀行 app 同對話紀錄。問一句「而家仲有幾多錢」，往往要等好耐先答到。
+          </p>
+        </article>
+        <article class="card p-6">
+          <p class="pain-mark">03</p>
+          <h3 class="mt-4 font-serif text-2xl">報價、發票同追數，各做各？</h3>
+          <p class="mt-3 text-sm leading-7 text-muted-foreground">
+            客人問進度、到期日同未付款項，冇一個地方一次過睇晒。漏單、漏收，最後都係自己蝕時間。
+          </p>
+        </article>
+      </div>
+      <div class="card mt-8 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="font-serif text-2xl">如果以上有一句講中你，就唔好再拖到月尾。</p>
+          <p class="mt-2 text-sm text-muted-foreground">影張相入帳，開口問數，一頁睇晒收入、支出同利潤。</p>
+        </div>
+        <NuxtLink to="/register" class="btn btn-primary shrink-0">立即開始用 {{ brand }}</NuxtLink>
+      </div>
+    </section>
+
     <section v-if="testimonials.length" class="mt-16">
       <p class="text-sm font-semibold tracking-[0.18em] text-primary">用戶好評</p>
       <h2 class="mt-3 font-serif text-3xl">小店老闆點樣用 {{ brand }}</h2>
