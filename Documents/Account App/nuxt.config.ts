@@ -18,7 +18,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: "zh-HK" },
-      title: "小店賬房 — 香港小型公司會計",
+      title: "ShopBooks — Hong Kong small business accounting",
       meta: [
         { name: "viewport", content: "width=device-width, initial-scale=1.0" },
         {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { user, isLoggedIn, logout } = await useAuth();
+const brand = await useBrand();
 
 async function signOut() {
   await logout();
@@ -11,7 +12,7 @@ async function signOut() {
   <div class="flex min-h-screen flex-col">
     <header class="border-b border-border bg-white">
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
-        <NuxtLink to="/" class="font-serif text-2xl">小店賬房</NuxtLink>
+        <NuxtLink to="/" class="font-serif text-2xl">{{ brand }}</NuxtLink>
         <div class="flex flex-wrap items-center justify-end gap-3">
           <template v-if="isLoggedIn">
             <span class="text-sm text-muted-foreground">已登入：{{ user?.email }}</span>
@@ -31,7 +32,7 @@ async function signOut() {
     </div>
     <footer class="border-t border-border bg-white">
       <div class="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 小店賬房</p>
+        <p>© 2026 {{ brand }}</p>
         <nav class="flex flex-wrap gap-4">
           <NuxtLink to="/terms" class="hover:text-foreground">服務條款</NuxtLink>
           <NuxtLink to="/privacy" class="hover:text-foreground">隱私政策</NuxtLink>

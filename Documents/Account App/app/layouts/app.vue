@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { user, company, memberships, logout, reload } = await useAuth();
+const brand = await useBrand();
 const route = useRoute();
 const menuOpen = ref(false);
 
@@ -35,7 +36,7 @@ async function signOut() {
   <div class="min-h-screen lg:grid lg:grid-cols-[16.5rem_minmax(0,1fr)]">
     <aside class="border-b border-border bg-white lg:min-h-screen lg:border-b-0 lg:border-r">
       <div class="flex items-center justify-between px-4 py-4">
-        <NuxtLink to="/app" class="font-serif text-2xl">小店賬房</NuxtLink>
+        <NuxtLink to="/app" class="font-serif text-2xl">{{ brand }}</NuxtLink>
         <button class="btn btn-ghost lg:hidden" type="button" @click="menuOpen = !menuOpen">選單</button>
       </div>
       <div :class="menuOpen ? 'block' : 'hidden lg:block'" class="px-4 pb-4">

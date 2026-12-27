@@ -1,5 +1,6 @@
 <script setup lang="ts">
-useHead({ title: "聯絡我們 — 小店賬房" });
+const brand = await useBrand();
+useHead({ title: () => `聯絡我們 — ${brand.value}` });
 
 const { data } = await useFetch<{
   contact: {

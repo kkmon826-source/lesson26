@@ -1,5 +1,6 @@
 <script setup lang="ts">
-useHead({ title: "隱私政策 — 小店賬房" });
+const brand = await useBrand();
+useHead({ title: () => `隱私政策 — ${brand.value}` });
 
 type SiteSection = { heading: string; body: string };
 const { data } = await useFetch<{

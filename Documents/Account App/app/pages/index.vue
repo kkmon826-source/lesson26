@@ -9,6 +9,7 @@ type Testimonial = {
 
 const { data } = await useFetch<{ testimonials: Testimonial[] }>("/api/testimonials");
 const testimonials = computed(() => data.value?.testimonials ?? []);
+const brand = await useBrand();
 </script>
 
 <template>
@@ -30,7 +31,7 @@ const testimonials = computed(() => data.value?.testimonials ?? []);
 
     <section v-if="testimonials.length" class="mt-16">
       <p class="text-sm font-semibold tracking-[0.18em] text-primary">用戶好評</p>
-      <h2 class="mt-3 font-serif text-3xl">小店老闆點樣用小店賬房</h2>
+      <h2 class="mt-3 font-serif text-3xl">小店老闆點樣用 {{ brand }}</h2>
       <div class="mt-8 grid gap-5 md:grid-cols-3">
         <article v-for="item in testimonials" :key="item.id" class="card p-6 shadow-sm">
           <p class="testimonial-stars" :aria-label="`${item.rating} 粒星好評`">
