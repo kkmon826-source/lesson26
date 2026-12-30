@@ -91,10 +91,11 @@ async function save() {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">影相入帳</h1>
+    <p class="page-kicker">入帳</p>
+    <h1 class="mt-2 font-serif text-4xl">影相入帳</h1>
     <p class="mt-3 text-muted-foreground">影收據或者發票，AI 會讀金額同日子。你睇一睇，啱就確認。</p>
 
-    <div class="card mt-6 grid gap-4 p-5">
+    <div class="card mt-6 grid gap-4 p-5 pl-6">
       <label class="btn btn-primary w-full cursor-pointer">
         影相或選擇相片
         <input class="hidden" type="file" accept="image/*" capture="environment" @change="onFile">
@@ -105,7 +106,7 @@ async function save() {
       </button>
     </div>
 
-    <form v-if="ready" class="card mt-4 grid gap-4 p-5" @submit.prevent="save">
+    <form v-if="ready" class="card mt-4 grid gap-4 p-5 pl-6" @submit.prevent="save">
       <p class="text-lg font-semibold">我睇到呢張係{{ form.kind === "income" ? "收入" : "支出" }} {{ formatHkd(form.amount) }}。啱唔啱？</p>
       <label>收入定支出
         <select v-model="form.kind" class="field mt-1">

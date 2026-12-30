@@ -11,7 +11,7 @@ function barWidth(value: number) {
 
 <template>
   <div v-if="data">
-    <p class="text-sm font-semibold tracking-[0.18em] text-primary">今日</p>
+    <p class="page-kicker">今日</p>
     <h1 class="mt-2 font-serif text-4xl">{{ data.company.name }}</h1>
     <p class="mt-2 text-muted-foreground">唔使識會計。睇呢三個數字就得：收入、支出、利潤。</p>
 
@@ -23,21 +23,21 @@ function barWidth(value: number) {
     </div>
 
     <div class="mt-6 grid gap-4 md:grid-cols-3">
-      <div class="card p-5">
+      <div class="card ledger-tile">
         <p class="text-sm text-muted-foreground">今個月收入</p>
-        <p class="mt-2 text-3xl font-semibold text-income">{{ formatHkd(data.month.income) }}</p>
+        <p class="amount text-income">{{ formatHkd(data.month.income) }}</p>
       </div>
-      <div class="card p-5">
+      <div class="card ledger-tile">
         <p class="text-sm text-muted-foreground">今個月支出</p>
-        <p class="mt-2 text-3xl font-semibold text-expense">{{ formatHkd(data.month.expense) }}</p>
+        <p class="amount text-expense">{{ formatHkd(data.month.expense) }}</p>
       </div>
-      <div class="card p-5">
+      <div class="card ledger-tile">
         <p class="text-sm text-muted-foreground">今個月利潤</p>
-        <p class="mt-2 text-3xl font-semibold" :class="data.month.profit >= 0 ? 'text-income' : 'text-expense'">{{ formatHkd(data.month.profit) }}</p>
+        <p class="amount" :class="data.month.profit >= 0 ? 'text-income' : 'text-expense'">{{ formatHkd(data.month.profit) }}</p>
       </div>
     </div>
 
-    <section class="card mt-6 p-5">
+    <section class="card mt-6 p-5 pl-6">
       <h2 class="text-xl font-semibold">今個月對比</h2>
       <div class="mt-4 grid gap-4">
         <div>
@@ -53,7 +53,7 @@ function barWidth(value: number) {
     </section>
 
     <div class="mt-6 grid gap-4 lg:grid-cols-2">
-      <section class="card p-5">
+      <section class="card p-5 pl-6">
         <h2 class="text-xl font-semibold">未收錢</h2>
         <ul class="mt-3 grid gap-2">
           <li v-for="invoice in data.unpaid" :key="invoice.id">
@@ -63,7 +63,7 @@ function barWidth(value: number) {
           <li v-if="!data.unpaid.length" class="text-muted-foreground">暫時冇人未俾錢。</li>
         </ul>
       </section>
-      <section class="card p-5">
+      <section class="card p-5 pl-6">
         <h2 class="text-xl font-semibold">就快到期</h2>
         <ul class="mt-3 grid gap-2">
           <li v-for="item in data.reminders" :key="item.id">{{ item.override_due_date || item.due_date }} · {{ item.title }}</li>

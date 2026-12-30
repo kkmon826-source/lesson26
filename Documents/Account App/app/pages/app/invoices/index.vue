@@ -6,7 +6,10 @@ const { data } = await useAsyncData("invoices", () => useRequestFetch()("/api/in
 <template>
   <div>
     <div class="flex items-center justify-between gap-3">
-      <h1 class="font-serif text-4xl">發票</h1>
+      <div>
+        <p class="page-kicker">出單</p>
+        <h1 class="mt-2 font-serif text-4xl">發票</h1>
+      </div>
       <NuxtLink to="/app/invoices/new" class="btn btn-primary">開發票</NuxtLink>
     </div>
     <div class="card table-wrap mt-6">

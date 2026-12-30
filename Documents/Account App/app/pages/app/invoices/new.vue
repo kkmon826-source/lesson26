@@ -23,9 +23,10 @@ async function save() {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">開發票</h1>
+    <p class="page-kicker">出單</p>
+    <h1 class="mt-2 font-serif text-4xl">開發票</h1>
     <p class="mt-3 text-muted-foreground">填客戶同項目就得，唔使揀會計科目。</p>
-    <form class="card mt-6 grid gap-4 p-5" @submit.prevent="save">
+    <form class="card mt-6 grid gap-4 p-5 pl-6" @submit.prevent="save">
       <label>客戶
         <select v-model="form.contactId" class="field mt-1" required>
           <option value="">請選擇</option>

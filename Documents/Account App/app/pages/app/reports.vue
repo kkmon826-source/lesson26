@@ -22,7 +22,8 @@ function exportCsv() {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">財務報表</h1>
+    <p class="page-kicker">報表</p>
+    <h1 class="mt-2 font-serif text-4xl">財務報表</h1>
     <div class="mt-4 flex flex-wrap gap-3">
       <select v-model="type" class="field max-w-48">
         <option value="pnl">損益表</option>
@@ -36,7 +37,7 @@ function exportCsv() {
       <button class="btn btn-ghost" type="button" onclick="window.print()">列印</button>
     </div>
 
-    <section v-if="type === 'pnl' && data?.report" class="card mt-6 p-5">
+    <section v-if="type === 'pnl' && data?.report" class="card mt-6 p-5 pl-6">
       <h2 class="text-xl font-semibold">損益表 {{ data.report.from }} 至 {{ data.report.to }}</h2>
       <h3 class="mt-4 font-semibold">收入</h3>
       <button v-for="row in data.report.income" :key="row.id" class="flex w-full justify-between py-1" type="button" @click="openLedger(row.id)">
@@ -51,7 +52,7 @@ function exportCsv() {
       <p class="mt-4 text-2xl font-semibold">盈利 {{ formatHkd(data.report.profit) }}</p>
     </section>
 
-    <section v-if="type === 'balance' && data?.report" class="card mt-6 p-5">
+    <section v-if="type === 'balance' && data?.report" class="card mt-6 p-5 pl-6">
       <h2 class="text-xl font-semibold">資產負債表 {{ data.report.asOf }}</h2>
       <h3 class="mt-4 font-semibold">資產</h3>
       <button v-for="row in data.report.assets" :key="row.id" class="flex w-full justify-between py-1" type="button" @click="openLedger(row.id)">
@@ -71,7 +72,7 @@ function exportCsv() {
       <p class="mt-2">{{ data.report.balanced ? "資產等於負債加權益" : "報表未平衡，請檢查分錄" }}</p>
     </section>
 
-    <section v-if="type === 'trial' && data?.report" class="card table-wrap mt-6 p-5">
+    <section v-if="type === 'trial' && data?.report" class="card table-wrap mt-6 p-5 pl-6">
       <h2 class="text-xl font-semibold">試算表 {{ data.report.asOf }}</h2>
       <table class="data mt-3">
         <thead><tr><th>科目</th><th>名稱</th><th>借方</th><th>貸方</th></tr></thead>
@@ -87,7 +88,7 @@ function exportCsv() {
       <p class="mt-3">借方 {{ formatHkd(data.report.debit) }} · 貸方 {{ formatHkd(data.report.credit) }} · {{ data.report.balanced ? "平衡" : "不平衡" }}</p>
     </section>
 
-    <section v-if="ledger" class="card table-wrap mt-6 p-5">
+    <section v-if="ledger" class="card table-wrap mt-6 p-5 pl-6">
       <h2 class="text-xl font-semibold">分錄明細</h2>
       <table class="data mt-3">
         <thead><tr><th>日期</th><th>摘要</th><th>借方</th><th>貸方</th></tr></thead>

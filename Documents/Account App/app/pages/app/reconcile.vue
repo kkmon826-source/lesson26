@@ -84,7 +84,8 @@ async function unlock() {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">銀行對數</h1>
+    <p class="page-kicker">對數</p>
+    <h1 class="mt-2 font-serif text-4xl">銀行對數</h1>
     <p class="mt-3 text-muted-foreground">上載月結單 CSV，系統會幫你對返賬。格式：日期,說明,金額。收入正數，支出負數。</p>
     <div class="mt-4 flex flex-wrap gap-3">
       <input v-model.number="year" class="field max-w-28" type="number">
@@ -95,19 +96,19 @@ async function unlock() {
       <input v-model.number="statementBalance" class="field max-w-48" type="number" step="0.01" placeholder="月結單結餘">
     </div>
 
-    <label class="card mt-4 block p-5">
+    <label class="card mt-4 block p-5 pl-6">
       上載月結單 CSV
       <input class="field mt-2" type="file" accept=".csv,text/csv" @change="importCsv">
     </label>
 
-    <form class="card mt-4 grid gap-3 p-5 md:grid-cols-4" @submit.prevent="addLine">
+    <form class="card mt-4 grid gap-3 p-5 pl-6 md:grid-cols-4" @submit.prevent="addLine">
       <input v-model="line.date" class="field" type="date">
       <input v-model="line.description" class="field" placeholder="月結單說明">
       <input v-model.number="line.amount" class="field" type="number" step="0.01" placeholder="收入正數，支出負數">
       <button class="btn btn-primary">加入月結單項目</button>
     </form>
 
-    <div v-if="data?.summary" class="card mt-4 grid gap-2 p-5 md:grid-cols-2">
+    <div v-if="data?.summary" class="card mt-4 grid gap-2 p-5 pl-6 md:grid-cols-2">
       <p>賬面結餘：{{ formatHkd(data.summary.bookBalance) }}</p>
       <p>月結單結餘：{{ formatHkd(data.summary.statementBalance) }}</p>
       <p>未達存入：{{ formatHkd(data.summary.outstandingIn) }}</p>

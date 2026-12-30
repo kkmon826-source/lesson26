@@ -49,16 +49,17 @@ async function onSubmit() {
 </script>
 
 <template>
-  <main class="mx-auto max-w-md px-4 py-16">
-    <h1 class="font-serif text-4xl">重設密碼</h1>
+  <main class="auth-shell">
+    <p class="page-kicker">帳戶</p>
+    <h1 class="mt-3 font-serif text-4xl">重設密碼</h1>
     <p v-if="!ready" class="mt-6 text-muted-foreground">檢查重設連結中…</p>
-    <form v-else-if="canReset" class="card mt-6 grid gap-4 p-6" @submit.prevent="onSubmit">
+    <form v-else-if="canReset" class="card mt-6 grid gap-4 p-6 pl-7" @submit.prevent="onSubmit">
       <label>新密碼<input v-model="password" class="field mt-1" type="password" minlength="8" required></label>
       <label>確認新密碼<input v-model="confirmPassword" class="field mt-1" type="password" minlength="8" required></label>
       <button class="btn btn-primary" :disabled="submitting">{{ submitting ? "儲存中…" : "儲存新密碼" }}</button>
       <p v-if="notice" class="text-danger">{{ notice }}</p>
     </form>
-    <div v-else class="card mt-6 grid gap-3 p-6">
+    <div v-else class="card mt-6 grid gap-3 p-6 pl-7">
       <p>重設連結無效或已過期，請重新申請。</p>
       <NuxtLink to="/forgot-password" class="text-sm text-primary">再寄重設連結</NuxtLink>
     </div>

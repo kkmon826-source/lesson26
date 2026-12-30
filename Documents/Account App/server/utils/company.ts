@@ -55,7 +55,7 @@ export async function listMemberships(userId: string) {
 
 export async function requireCompany(
   event: H3Event,
-  options?: { write?: boolean; owner?: boolean },
+  options?: { write?: boolean; owner?: boolean; skipBilling?: boolean },
 ): Promise<CompanyContext> {
   const user = await requireUser(event);
   await acceptPendingInvites(user);
@@ -82,6 +82,9 @@ export async function requireCompany(
   }
 
   setCompanyCookie(event, selected.company.id);
+  if (!options?.skipBilling) {
+    await assertCompanyAccess(selected.company.id);
+  }
   return { user, company: selected.company, role: selected.role };
 }
 

@@ -51,6 +51,7 @@ export default defineEventHandler(async (event) => {
 
   await seedCompanyBooks(company.id);
   await regenerateReminders(company);
+  await ensureCompanyTrial(company.id);
   setCompanyCookie(event, company.id);
   return { company, role: "owner" };
 });

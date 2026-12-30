@@ -18,7 +18,10 @@ async function convert() {
 <template>
   <div v-if="data">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <h1 class="font-serif text-4xl">{{ data.quote.number }}</h1>
+      <div>
+        <p class="page-kicker">報價單</p>
+        <h1 class="mt-2 font-serif text-4xl">{{ data.quote.number }}</h1>
+      </div>
       <div class="flex flex-wrap gap-3">
         <NuxtLink :to="`/app/quotes/${data.quote.id}/print`" class="btn btn-ghost" target="_blank">下載／列印 PDF</NuxtLink>
         <button v-if="!data.quote.invoice_id" class="btn btn-primary" type="button" @click="convert">轉做發票</button>

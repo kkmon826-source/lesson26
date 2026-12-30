@@ -43,8 +43,9 @@ async function payBill() {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">應付賬單</h1>
-    <form class="card mt-6 grid gap-4 p-5" @submit.prevent="save">
+    <p class="page-kicker">要俾嘅單</p>
+    <h1 class="mt-2 font-serif text-4xl">應付賬單</h1>
+    <form class="card mt-6 grid gap-4 p-5 pl-6" @submit.prevent="save">
       <label>供應商
         <select v-model="form.contactId" class="field mt-1" required>
           <option value="">請選擇</option>
@@ -83,7 +84,7 @@ async function payBill() {
         </tbody>
       </table>
     </div>
-    <form v-if="pay.id" class="card mt-4 grid gap-4 p-5 md:grid-cols-4" @submit.prevent="payBill">
+    <form v-if="pay.id" class="card mt-4 grid gap-4 p-5 pl-6 md:grid-cols-4" @submit.prevent="payBill">
       <label>付款日期<input v-model="pay.date" class="field mt-1" type="date"></label>
       <label>金額<input v-model.number="pay.amount" class="field mt-1" type="number" min="0.01" step="0.01"></label>
       <label>付款戶口

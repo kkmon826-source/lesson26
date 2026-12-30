@@ -33,7 +33,10 @@ async function collect() {
 <template>
   <div v-if="data">
     <div class="flex flex-wrap items-center justify-between gap-3">
-      <h1 class="font-serif text-4xl">{{ data.invoice.number }}</h1>
+      <div>
+        <p class="page-kicker">發票</p>
+        <h1 class="mt-2 font-serif text-4xl">{{ data.invoice.number }}</h1>
+      </div>
       <NuxtLink :to="`/app/invoices/${data.invoice.id}/print`" class="btn btn-ghost" target="_blank">下載／列印 PDF</NuxtLink>
     </div>
     <p class="mt-2">{{ data.invoice.contact?.name }} · {{ data.invoice.status === "draft" ? "草稿" : data.invoice.status === "sent" ? "未收" : data.invoice.status === "partial" ? "收咗一部分" : data.invoice.status === "paid" ? "已收清" : "已作廢" }}</p>
@@ -55,7 +58,7 @@ async function collect() {
       <button v-if="data.invoice.status === 'draft'" class="btn btn-primary" type="button" @click="issue">發出並入賬</button>
       <button v-if="data.invoice.status !== 'void' && data.invoice.status !== 'paid'" class="btn btn-ghost" type="button" @click="voidInvoice">作廢</button>
     </div>
-    <form v-if="['sent', 'partial'].includes(data.invoice.status)" class="card mt-6 grid gap-4 p-5 md:grid-cols-4" @submit.prevent="collect">
+    <form v-if="['sent', 'partial'].includes(data.invoice.status)" class="card mt-6 grid gap-4 p-5 pl-6 md:grid-cols-4" @submit.prevent="collect">
       <label>收款日期<input v-model="pay.date" class="field mt-1" type="date"></label>
       <label>金額<input v-model.number="pay.amount" class="field mt-1" type="number" min="0.01" step="0.01"></label>
       <label>入賬戶口

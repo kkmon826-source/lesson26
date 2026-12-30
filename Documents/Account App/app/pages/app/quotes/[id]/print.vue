@@ -11,7 +11,7 @@ const shareText = computed(() => data.value ? `報價單 ${data.value.quote.numb
       <button class="btn btn-primary" type="button" @click="window.print()">列印或儲存 PDF</button>
       <a class="btn btn-ghost" :href="`https://wa.me/?text=${encodeURIComponent(shareText)}`" target="_blank">用 WhatsApp 傳送</a>
     </div>
-    <p class="text-sm tracking-[0.2em] text-primary">QUOTATION</p>
+    <p class="page-kicker">QUOTATION</p>
     <h1 class="mt-2 font-serif text-4xl">報價單 {{ data.quote.number }}</h1>
     <p class="mt-4">{{ data.company.name }}</p>
     <p>客戶：{{ data.quote.contact?.name }}</p>

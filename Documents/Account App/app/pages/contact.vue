@@ -24,8 +24,8 @@ function onSubmit() {
 </script>
 
 <template>
-  <main class="mx-auto max-w-6xl px-4 py-16">
-    <p class="text-sm font-semibold tracking-[0.18em] text-primary">支援</p>
+  <main class="mx-auto max-w-6xl px-4 py-12 sm:py-16">
+    <p class="page-kicker">支援</p>
     <h1 class="mt-3 font-serif text-4xl">聯絡我們</h1>
     <p class="mt-4 max-w-2xl text-muted-foreground">
       {{ contact?.intro }}
@@ -33,18 +33,18 @@ function onSubmit() {
 
     <div class="mt-8 grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
       <section class="grid content-start gap-4 self-start">
-        <article class="card p-5">
+        <article class="card p-5 pl-6">
           <p class="text-sm text-muted-foreground">電郵</p>
           <p class="mt-2 font-semibold">{{ contact?.email }}</p>
         </article>
-        <article class="card p-5">
+        <article class="card p-5 pl-6">
           <p class="text-sm text-muted-foreground">回覆方式</p>
           <p class="mt-2 font-semibold">{{ contact?.reply_method }}</p>
           <p class="mt-1 text-sm text-muted-foreground">{{ contact?.reply_note }}</p>
         </article>
       </section>
 
-      <form class="card grid gap-4 p-6" @submit.prevent="onSubmit">
+      <form class="card grid gap-4 p-6 pl-7" @submit.prevent="onSubmit">
         <label>
           姓名
           <input v-model="name" class="field mt-1" type="text" autocomplete="name" required>

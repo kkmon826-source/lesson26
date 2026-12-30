@@ -28,9 +28,10 @@ async function onSubmit() {
 
 <template>
   <main class="mx-auto max-w-2xl px-4 py-12">
-    <h1 class="font-serif text-4xl">建立公司</h1>
+    <p class="page-kicker">開舖</p>
+    <h1 class="mt-3 font-serif text-4xl">建立公司</h1>
     <p class="mt-3 text-muted-foreground">每間公司嘅賬目會分開。之後可以再邀請同事。</p>
-    <form class="card mt-6 grid gap-4 p-6" @submit.prevent="onSubmit">
+    <form class="card mt-6 grid gap-4 p-6 pl-7" @submit.prevent="onSubmit">
       <label>公司名稱<input v-model="form.name" class="field mt-1" required></label>
       <label>商業登記號碼<input v-model="form.brNumber" class="field mt-1"></label>
       <label>註冊日期<input v-model="form.incorporationDate" class="field mt-1" type="date"></label>

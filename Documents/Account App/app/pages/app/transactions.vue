@@ -56,9 +56,10 @@ async function voidTxn(id: string) {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">收支</h1>
+    <p class="page-kicker">帳簿</p>
+    <h1 class="mt-2 font-serif text-4xl">收支</h1>
     <p class="mt-3 text-muted-foreground">有單據就用「影相入帳」。呢度適合手動補一筆。</p>
-    <form class="card mt-6 grid gap-4 p-5 md:grid-cols-3" @submit.prevent="save">
+    <form class="card mt-6 grid gap-4 p-5 pl-6 md:grid-cols-3" @submit.prevent="save">
       <label>類型
         <select v-model="form.kind" class="field mt-1">
           <option value="income">收入</option>

@@ -50,8 +50,9 @@ async function inviteMember() {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">公司設定</h1>
-    <form class="card mt-6 grid gap-4 p-5" @submit.prevent="save">
+    <p class="page-kicker">舖頭資料</p>
+    <h1 class="mt-2 font-serif text-4xl">公司設定</h1>
+    <form class="card mt-6 grid gap-4 p-5 pl-6" @submit.prevent="save">
       <label>公司名稱<input v-model="form.name" class="field mt-1"></label>
       <label>商業登記號碼<input v-model="form.brNumber" class="field mt-1"></label>
       <label>註冊日期<input v-model="form.incorporationDate" class="field mt-1" type="date"></label>
@@ -66,7 +67,7 @@ async function inviteMember() {
       <button class="btn btn-primary">儲存</button>
     </form>
 
-    <section class="card mt-6 p-5">
+    <section class="card mt-6 p-5 pl-6">
       <h2 class="text-xl font-semibold">成員</h2>
       <ul class="mt-3 grid gap-2">
         <li v-for="item in memberData?.members ?? []" :key="item.userId">{{ item.email }} · {{ item.role }}</li>
@@ -81,6 +82,9 @@ async function inviteMember() {
       </form>
     </section>
     <p v-if="notice" class="mt-3">{{ notice }}</p>
-    <NuxtLink to="/companies/new" class="btn btn-ghost mt-6">再開一間公司</NuxtLink>
+    <div class="mt-6 flex flex-wrap gap-3">
+      <NuxtLink to="/app/billing" class="btn btn-primary">管理訂閱</NuxtLink>
+      <NuxtLink to="/companies/new" class="btn btn-ghost">再開一間公司</NuxtLink>
+    </div>
   </div>
 </template>

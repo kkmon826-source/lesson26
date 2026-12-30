@@ -6,7 +6,10 @@ const { data, error } = await useAsyncData("quotes", () => useRequestFetch()("/a
 <template>
   <div>
     <div class="flex items-center justify-between gap-3">
-      <h1 class="font-serif text-4xl">報價單</h1>
+      <div>
+        <p class="page-kicker">出單</p>
+        <h1 class="mt-2 font-serif text-4xl">報價單</h1>
+      </div>
       <NuxtLink to="/app/quotes/new" class="btn btn-primary">開報價單</NuxtLink>
     </div>
     <p v-if="error" class="mt-4 text-danger">未能讀取報價單。請先喺 Supabase 執行報價單資料表更新。</p>

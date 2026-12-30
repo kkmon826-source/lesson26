@@ -18,8 +18,9 @@ async function save() {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">客戶同供應商</h1>
-    <form class="card mt-6 grid gap-4 p-5 md:grid-cols-2" @submit.prevent="save">
+    <p class="page-kicker">人名冊</p>
+    <h1 class="mt-2 font-serif text-4xl">客戶同供應商</h1>
+    <form class="card mt-6 grid gap-4 p-5 pl-6 md:grid-cols-2" @submit.prevent="save">
       <label>類型
         <select v-model="form.kind" class="field mt-1">
           <option value="customer">客戶</option>

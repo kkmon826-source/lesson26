@@ -28,17 +28,18 @@ async function ask(text = question.value) {
 
 <template>
   <div>
-    <h1 class="font-serif text-4xl">問數</h1>
+    <p class="page-kicker">問數</p>
+    <h1 class="mt-2 font-serif text-4xl">問數</h1>
     <p class="mt-3 text-muted-foreground">好似 WhatsApp 咁問。數字由系統查出，我只負責用淺白說話講。呢度唔提供稅務意見。</p>
     <div class="mt-4 flex flex-wrap gap-2">
       <button v-for="chip in chips" :key="chip" class="btn btn-ghost" type="button" @click="ask(chip)">{{ chip }}</button>
     </div>
-    <section class="card mt-4 grid gap-3 p-5">
+    <section class="card mt-4 grid gap-3 p-5 pl-6">
       <div
         v-for="(item, index) in messages"
         :key="index"
-        class="max-w-[85%] rounded-2xl px-4 py-3"
-        :class="item.role === 'user' ? 'ml-auto bg-primary text-primary-foreground' : 'bg-muted'"
+        class="chat-bubble"
+        :class="item.role === 'user' ? 'is-user' : 'is-assistant'"
       >
         {{ item.text }}
       </div>
